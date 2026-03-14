@@ -1,0 +1,47 @@
+-- KILLAURA ALL PLAYER
+
+local Players = game:GetService("Players")
+
+local LocalPlayer = Players.LocalPlayer
+
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+
+_G.KillAura = true -- bật tắt
+
+while _G.KillAura do
+
+    task.wait(0.2)
+
+    for _,v in pairs(Players:GetPlayers()) do
+
+        if v ~= LocalPlayer then
+
+            local char = v.Character
+
+            if char and char:FindFirstChild("HumanoidRootPart") then
+
+                
+
+                -- teleport gần người chơi
+
+                Character.HumanoidRootPart.CFrame =
+
+                    char.HumanoidRootPart.CFrame * CFrame.new(0,0,2)
+
+                -- cầm kiếm
+
+                local tool = Character:FindFirstChildOfClass("Tool")
+
+                if tool then
+
+                    tool:Activate()
+
+                end
+
+            end
+
+        end
+
+    end
+
+end
